@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block page_title %}Configuration{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-lg-6">
+    <div class="table-responsive-card">
+      <h6 class="mb-3"><i class="bi bi-gear"></i> Paramètres de l'application</h6>
+      <form id="configForm">
+        <div class="mb-3">
+          <label class="form-label">Intervalle de scan automatique</label>
+          <select class="form-select" name="scan_interval_minutes" id="scanIntervalSelect">
+            <option value="0">Désactivé</option>
+            <option value="1">Toutes les 1 minute</option>
+            <option value="5">Toutes les 5 minutes</option>
+            <option value="10">Toutes les 10 minutes</option>
+            <option value="30">Toutes les 30 minutes</option>
+            <option value="60">Toutes les 60 minutes</option>
+          </select>
+          <div class="form-text">Déclenche un scan automatique et sauvegarde l'historique + notifications.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Dossier d'export</label>
+          <input type="text" class="form-control" name="export_folder" id="exportFolderInput">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Langue</label>
+          <select class="form-select" name="language" id="languageSelect">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">API activée</label>
+          <select class="form-select" name="api_enabled" id="apiEnabledSelect">
+            <option value="true">Activée</option>
+            <option value="false">Désactivée</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-lg"></i> Enregistrer
+        </button>
+        <span class="text-success small ms-2 d-none" id="savedMessage">
+          <i class="bi bi-check-circle"></i> Enregistré
+        </span>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="table-responsive-card">
+      <h6 class="mb-3"><i class="bi bi-info-circle"></i> À propos</h6>
+      <p class="text-muted small">
+        Wi-Fi Network Analyzer &amp; Monitoring Platform — plateforme d'analyse et de
+        surveillance Wi-Fi passive, à usage exclusivement éducatif et défensif.
+        Aucune attaque, craquage de mot de passe, désauthentification ou injection
+        de paquets n'est implémentée dans ce projet.
+      </p>
+      <p class="text-muted small mb-0">
+        Les changements de configuration s'appliquent sans modification du code
+        (base de données SQLite locale, table <code>config</code>).
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/config.js') }}"></script>
+{% endblock %}

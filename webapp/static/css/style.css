@@ -1,0 +1,129 @@
+/* Wi-Fi Network Analyzer - Custom styles on top of Bootstrap 5 */
+
+:root {
+  --sidebar-width: 240px;
+  --brand: #0d6efd;
+}
+
+body {
+  background: var(--bs-body-bg);
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  background: var(--bs-tertiary-bg);
+  border-right: 1px solid var(--bs-border-color);
+  position: sticky;
+  top: 0;
+}
+
+.sidebar-brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brand);
+}
+
+.sidebar .nav-link {
+  color: var(--bs-body-color);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.sidebar .nav-link.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.sidebar .nav-link:hover:not(.active) {
+  background: var(--bs-secondary-bg);
+}
+
+.topbar {
+  border-bottom: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.stat-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 14px;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.stat-card .stat-label {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.health-ring {
+  width: 130px;
+  height: 130px;
+}
+
+.chart-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.badge-security-Open, .badge-security-WEP { background-color: #dc3545; }
+.badge-security-WPA { background-color: #ffc107; color: #000; }
+.badge-security-WPA2, .badge-security-WPA3 { background-color: #198754; }
+.badge-security-Unknown { background-color: #6c757d; }
+
+.table-responsive-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+#notifDropdown .notif-item {
+  border-bottom: 1px solid var(--bs-border-color);
+  padding: 0.5rem;
+  font-size: 0.85rem;
+}
+#notifDropdown .notif-item:last-child { border-bottom: none; }
+
+.severity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+.severity-info { background: #0d6efd; }
+.severity-warning { background: #ffc107; }
+.severity-high, .severity-error { background: #dc3545; }
+.severity-medium { background: #fd7e14; }
+.severity-low { background: #6c757d; }
+
+.recommendation-list li {
+  margin-bottom: 0.4rem;
+}
+
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}

@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Données générées par les scans (privées)
+reports/*
+!reports/.gitkeep
+reports_output/*
+!reports_output/.gitkeep

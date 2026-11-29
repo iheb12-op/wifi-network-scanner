@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Stat cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-label">Réseaux détectés</div>
+      <div class="stat-value" id="statTotal">–</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-label">Réseaux ouverts</div>
+      <div class="stat-value text-danger" id="statOpen">–</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-label">Réseaux cachés</div>
+      <div class="stat-value" id="statHidden">–</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-label">Wi-Fi Health Score</div>
+      <div class="stat-value text-primary" id="statHealth">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts row -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-4">
+    <div class="chart-card h-100">
+      <h6 class="mb-3">Sécurité</h6>
+      <canvas id="securityChart"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="chart-card h-100">
+      <h6 class="mb-3">Canaux (occupation)</h6>
+      <canvas id="channelChart"></canvas>
+      <div class="text-muted small mt-2" id="channelRecommendation"></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="chart-card h-100">
+      <h6 class="mb-3">Vendeurs</h6>
+      <canvas id="vendorChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Live signal monitoring -->
+<div class="row g-3 mb-4">
+  <div class="col-12">
+    <div class="chart-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="mb-0">Suivi du signal en direct</h6>
+        <select id="signalApSelect" class="form-select form-select-sm" style="width: auto;"></select>
+      </div>
+      <canvas id="signalChart" height="70"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Duplicate SSID / Rogue AP warnings -->
+<div class="row g-3 mb-4" id="warningsRow" style="display: none;">
+  <div class="col-12">
+    <div class="alert alert-warning" id="rogueWarningsAlert" style="display: none;">
+      <h6><i class="bi bi-exclamation-triangle"></i> Alertes de sécurité passive</h6>
+      <ul class="mb-0" id="rogueWarningsList"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- Networks table -->
+<div class="table-responsive-card">
+  <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <h6 class="mb-0">Réseaux détectés</h6>
+    <div class="d-flex gap-2 flex-wrap">
+      <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Rechercher (SSID, BSSID, vendeur...)" style="width: 260px;">
+      <select id="securityFilter" class="form-select form-select-sm" style="width: auto;">
+        <option value="">Toute sécurité</option>
+        <option value="Open">Open</option>
+        <option value="WEP">WEP</option>
+        <option value="WPA">WPA</option>
+        <option value="WPA2">WPA2</option>
+        <option value="WPA3">WPA3</option>
+      </select>
+      <select id="sortSelect" class="form-select form-select-sm" style="width: auto;">
+        <option value="signal_desc">Signal (fort → faible)</option>
+        <option value="signal_asc">Signal (faible → fort)</option>
+        <option value="ssid_asc">SSID (A → Z)</option>
+        <option value="channel_asc">Canal</option>
+        <option value="vendor_asc">Vendeur</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>SSID</th>
+          <th>BSSID</th>
+          <th>Canal</th>
+          <th>Fréquence</th>
+          <th>Signal</th>
+          <th>Sécurité</th>
+          <th>Vendeur</th>
+        </tr>
+      </thead>
+      <tbody id="networksTableBody">
+        <tr><td colspan="7" class="text-center text-muted py-4">Chargement...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block page_title %}Historique des scans{% endblock %}
+
+{% block content %}
+
+<div class="row g-3 mb-4">
+  <div class="col-12">
+    <div class="chart-card">
+      <h6 class="mb-3">Évolution du nombre de réseaux</h6>
+      <canvas id="evolutionChart" height="70"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="table-responsive-card">
+      <h6 class="mb-3">Chronologie des scans</h6>
+      <div class="table-responsive">
+        <table class="table table-hover table-sm align-middle mb-0">
+          <thead><tr><th></th><th>Horodatage</th><th>Réseaux</th></tr></thead>
+          <tbody id="scanHistoryBody">
+            <tr><td colspan="3" class="text-center text-muted py-3">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="table-responsive-card">
+      <h6 class="mb-3">Comparer deux scans</h6>
+      <div class="d-flex gap-2 mb-3">
+        <select id="scanOldSelect" class="form-select form-select-sm"></select>
+        <span class="align-self-center">→</span>
+        <select id="scanNewSelect" class="form-select form-select-sm"></select>
+        <button id="compareBtn" class="btn btn-primary btn-sm text-nowrap">Comparer</button>
+      </div>
+      <div id="comparisonResult"></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
