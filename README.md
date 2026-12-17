@@ -65,7 +65,7 @@ Always comply with local laws and only scan networks you own or are authorized t
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/wifi-network-scanner.git
+git clone https://github.com/iheb12-op/wifi-network-scanner.git
 cd wifi-network-scanner
 
 # Create a virtual environment (recommended)
